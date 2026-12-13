@@ -1,381 +1,546 @@
 
 import streamlit as st
 
-CSS = """<style>
 
-/* ==========================================
-   VISIONX AI - PREMIUM DARK UI
-========================================== */
+# ==========================================================
+# VISIONX AI - COMPLETE UI DESIGN
+# ==========================================================
+
+CSS = """
+<style>
+
+/* --------------------------------------------------
+   MAIN APPLICATION BACKGROUND
+-------------------------------------------------- */
 
 .stApp {
     background:
-        radial-gradient(ellipse at 12% 0%, rgba(79,140,255,.18), transparent 43%),
-        radial-gradient(ellipse at 92% 100%, rgba(139,92,246,.16), transparent 45%),
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(79,140,255,.18),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 92% 100%,
+            rgba(139,92,246,.16),
+            transparent 45%
+        ),
         #050816;
 }
 
-/* Glass cards and metrics */
+/* --------------------------------------------------
+   GLASS CARDS
+-------------------------------------------------- */
 
 [data-testid="stMetric"],
 [data-testid="stExpander"],
 .vx-card {
+
     background: rgba(255,255,255,.045);
+
     border: 1px solid rgba(255,255,255,.10);
+
     border-radius: 16px;
+
     padding: 14px;
+
     backdrop-filter: blur(14px);
+
     box-shadow: 0 8px 32px rgba(0,0,0,.30);
 }
 
-/* ==========================================
+
+/* --------------------------------------------------
    SIDEBAR DESIGN
-========================================== */
+-------------------------------------------------- */
 
 [data-testid="stSidebar"] {
+
     background:
-        radial-gradient(ellipse at top left, rgba(37,99,235,.19), transparent 50%),
-        linear-gradient(180deg, #09112a, #080c1d 75%, #050816);
-    border-right: 1px solid rgba(100,140,255,.25);
+        linear-gradient(
+            180deg,
+            rgba(9,17,42,.98),
+            rgba(8,12,29,.98)
+        );
+
+    border-right: 1px solid rgba(100,140,255,.20);
 }
 
 [data-testid="stSidebar"] > div:first-child {
     padding-top: 1.15rem;
 }
 
-/* Sidebar brand */
-
-.vx-sidebar-brand {
-    position: relative;
-    overflow: hidden;
-    padding: 17px 13px;
-    margin: 0 2px 18px;
-    border-radius: 16px;
-    border: 1px solid rgba(96,165,250,.35);
-    background: linear-gradient(
-        135deg,
-        rgba(37,99,235,.22),
-        rgba(124,58,237,.19),
-        rgba(8,145,178,.12)
-    );
-    box-shadow: 0 0 22px rgba(59,130,246,.13);
-}
-
-.vx-sidebar-brand:after {
-    content: "";
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    right: -40px;
-    top: -45px;
-    background: #2563eb;
-    filter: blur(45px);
-    opacity: .45;
-}
-
-.vx-brand {
-    position: relative;
-    z-index: 1;
-    font-size: 1.48rem;
-    font-weight: 900;
-    letter-spacing: .5px;
-    background: linear-gradient(90deg,#60a5fa,#c4b5fd,#22d3ee);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.vx-sidebar-sub {
-    position: relative;
-    z-index: 1;
-    color: #94a3b8;
-    font-size: .65rem;
-    letter-spacing: 1.8px;
-    margin-top: 5px;
-}
-
-/* Sidebar navigation boxes */
-
 [data-testid="stSidebar"] [data-testid="stSidebarNav"] {
     padding: .45rem .45rem .8rem;
 }
 
+
+/* Sidebar boxed navigation buttons */
+
 [data-testid="stSidebar"] [data-testid="stSidebarNav"] a {
+
     position: relative;
-    margin: .35rem .15rem;
-    padding: .75rem .85rem;
-    border: 1px solid rgba(148,163,184,.15);
-    border-radius: 13px;
-    background: linear-gradient(
-        110deg,
-        rgba(255,255,255,.045),
-        rgba(255,255,255,.012)
-    );
+
+    margin: .30rem .15rem;
+
+    padding: .68rem .78rem;
+
+    border: 1px solid rgba(148,163,184,.13);
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255,255,255,.035),
+            rgba(255,255,255,.012)
+        );
+
     color: #cbd5e1;
+
     transition:
-        transform .25s ease,
-        border-color .25s ease,
-        background .25s ease,
-        box-shadow .25s ease;
+        transform .22s ease,
+        border-color .22s ease,
+        background .22s ease,
+        box-shadow .22s ease;
 }
 
-/* Navigation hover */
+
+/* Sidebar hover animation */
 
 [data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {
-    transform: translateX(5px);
+
+    transform: translateX(4px);
+
     color: #ffffff;
-    border-color: rgba(56,189,248,.75);
-    background: linear-gradient(
-        100deg,
-        rgba(59,130,246,.23),
-        rgba(139,92,246,.20)
-    );
-    box-shadow:
-        0 0 12px rgba(59,130,246,.18),
-        inset 0 0 12px rgba(59,130,246,.06);
+
+    border-color: rgba(56,189,248,.62);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(59,130,246,.18),
+            rgba(139,92,246,.15)
+        );
+
+    box-shadow: 0 0 16px rgba(59,130,246,.16);
 }
 
-/* Active navigation */
+
+/* Active navigation item */
 
 [data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] {
+
     color: #ffffff;
-    border-color: rgba(96,165,250,.85);
-    background: linear-gradient(
-        105deg,
-        rgba(37,99,235,.36),
-        rgba(124,58,237,.30)
-    );
+
+    border-color: rgba(96,165,250,.72);
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(37,99,235,.30),
+            rgba(124,58,237,.25)
+        );
+
     box-shadow:
-        inset 4px 0 0 #60a5fa,
-        0 0 19px rgba(79,140,255,.22);
+        inset 3px 0 0 #60a5fa,
+        0 0 18px rgba(79,140,255,.16);
 }
 
 [data-testid="stSidebar"] [data-testid="stSidebarNav"] a p {
-    font-weight: 650;
+    font-weight: 600;
 }
 
-/* Sidebar divider */
 
-[data-testid="stSidebar"] hr {
-    border-color: rgba(148,163,184,.16);
+/* --------------------------------------------------
+   BRAND DESIGN
+-------------------------------------------------- */
+
+.vx-brand {
+
+    font-size: 1.48rem;
+
+    font-weight: 850;
+
+    letter-spacing: .3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #a78bfa,
+            #22d3ee
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    text-shadow: 0 0 22px rgba(96,165,250,.18);
 }
 
-/* ==========================================
-   TOP HEADER
-========================================== */
+
+.vx-sidebar-brand {
+
+    padding: 14px 12px;
+
+    margin: 0 2px 14px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(96,165,250,.28);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.15),
+            rgba(124,58,237,.12)
+        );
+
+    box-shadow: 0 0 22px rgba(59,130,246,.10);
+}
+
+
+.vx-sidebar-sub {
+
+    color: #94a3b8;
+
+    font-size: .68rem;
+
+    letter-spacing: 1.6px;
+
+    margin-top: 3px;
+}
+
+
+/* --------------------------------------------------
+   MAIN TOP HEADER
+-------------------------------------------------- */
 
 .vx-top-header {
+
     position: relative;
+
     overflow: hidden;
+
     margin: 0 0 1.35rem;
-    padding: 18px 21px 14px;
+
+    padding: 18px 22px 14px;
+
     border: 1px solid rgba(96,165,250,.35);
+
     border-radius: 18px;
-    background: linear-gradient(
-        105deg,
-        rgba(12,25,58,.96),
-        rgba(32,20,67,.92),
-        rgba(8,35,54,.94)
-    );
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(12,25,58,.96),
+            rgba(32,20,67,.92),
+            rgba(8,35,54,.96)
+        );
+
     box-shadow:
         0 8px 34px rgba(0,0,0,.24),
-        0 0 22px rgba(59,130,246,.13);
+        0 0 22px rgba(59,130,246,.15);
 }
 
+
+/* Animated header light */
+
 .vx-top-header:before {
+
     content: "";
+
     position: absolute;
+
     inset: -2px;
+
     pointer-events: none;
+
     border-radius: 18px;
-    background: linear-gradient(
-        110deg,
-        transparent 15%,
-        rgba(96,165,250,.20),
-        transparent 48%,
-        rgba(167,139,250,.17),
-        transparent 80%
-    );
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 15%,
+            rgba(96,165,250,.18),
+            transparent 48%,
+            rgba(167,139,250,.16),
+            transparent 80%
+        );
+
     background-size: 220% 100%;
+
     animation: vxGlow 7s linear infinite;
 }
 
+
+/* Header row */
+
 .vx-header-row {
+
     position: relative;
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 12px;
+
     flex-wrap: wrap;
 }
 
+
+/* Header title */
+
 .vx-header-title {
-    font-size: clamp(1.35rem,2.5vw,1.9rem);
-    font-weight: 900;
+
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+
+    font-weight: 850;
+
     letter-spacing: .5px;
+
     color: #f8fafc;
 }
 
+
 .vx-header-title span {
-    background: linear-gradient(
-        90deg,
-        #60a5fa,
-        #c4b5fd,
-        #67e8f9
-    );
+
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #c4b5fd,
+            #67e8f9
+        );
+
     -webkit-background-clip: text;
+
     background-clip: text;
+
     color: transparent;
 }
 
+
+/* Header small tags */
+
 .vx-header-tag {
+
     color: #a5b4fc;
+
     font-size: .68rem;
-    font-weight: 750;
+
+    font-weight: 700;
+
     letter-spacing: 2px;
+
     text-transform: uppercase;
 }
 
-/* ==========================================
-   MOVING FEATURE STRIP
-========================================== */
+
+/* --------------------------------------------------
+   CONTINUOUS SCROLLING FEATURE STRIP
+-------------------------------------------------- */
 
 .vx-marquee {
+
     position: relative;
+
     overflow: hidden;
+
     white-space: nowrap;
+
     margin-top: 12px;
-    padding: 10px 0 3px;
-    border-top: 1px solid rgba(148,163,184,.17);
+
+    padding: 11px 0 5px;
+
+    border-top: 1px solid rgba(148,163,184,.15);
 }
+
+
+/* Moving track */
 
 .vx-marquee-track {
+
     display: flex;
-    align-items: center;
+
     width: max-content;
-    animation: vxTicker 30s linear infinite;
+
+    animation: vxTicker 28s linear infinite;
 }
 
-.vx-marquee:hover .vx-marquee-track {
-    animation-play-state: paused;
-}
+
+/* Repeated groups */
 
 .vx-marquee-group {
+
     display: flex;
+
     align-items: center;
-    gap: 35px;
-    padding-right: 35px;
+
+    flex-shrink: 0;
+
+    gap: 34px;
+
+    padding-right: 34px;
 }
 
+
+/* Individual feature text */
+
 .vx-marquee-item {
+
     color: #cbd5e1;
+
     font-size: .78rem;
+
     font-weight: 700;
+
     letter-spacing: .55px;
 }
 
+
 .vx-marquee-item b {
+
     color: #67e8f9;
+
     font-weight: 900;
+
     margin-right: 7px;
 }
 
+
+/* Pause ticker on hover */
+
+.vx-marquee:hover .vx-marquee-track {
+
+    animation-play-state: paused;
+}
+
+
+/* Left-to-right continuous loop */
+
 @keyframes vxTicker {
+
     from {
         transform: translateX(0);
     }
+
     to {
         transform: translateX(-50%);
     }
 }
 
+
+/* Header glow animation */
+
 @keyframes vxGlow {
+
     from {
         background-position: 200% 0;
     }
+
     to {
         background-position: -20% 0;
     }
 }
 
-/* ==========================================
-   BUTTONS
-========================================== */
+
+/* --------------------------------------------------
+   BUTTON DESIGN
+-------------------------------------------------- */
 
 .stButton > button,
 .stDownloadButton > button {
+
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.15);
-    transition: all .22s ease;
+
+    border: 1px solid rgba(255,255,255,.14);
+
+    transition: all .2s ease;
 }
+
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    transform: translateY(-2px);
-    border-color: rgba(96,165,250,.8);
-    box-shadow: 0 0 17px rgba(79,140,255,.22);
+
+    border-color: rgba(96,165,250,.7);
+
+    box-shadow: 0 0 16px rgba(79,140,255,.16);
 }
 
+
 .stButton > button[kind="primary"] {
-    background: linear-gradient(90deg,#2563eb,#7c3aed);
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #7c3aed
+        );
+
     border: 0;
+
     box-shadow: 0 0 18px rgba(79,140,255,.32);
 }
 
-/* ==========================================
-   FEATURE CARDS
-========================================== */
 
-.vx-feature-card {
-    padding: 19px 14px;
-    min-height: 115px;
-    text-align: center;
-    border-radius: 15px;
-    background: linear-gradient(
-        145deg,
-        rgba(18,35,70,.95),
-        rgba(8,17,38,.95)
-    );
-    border: 1px solid rgba(80,150,255,.3);
-    transition: all .3s ease;
-}
-
-.vx-feature-card:hover {
-    transform: translateY(-5px);
-    border-color: #19caff;
-    box-shadow: 0 0 22px rgba(0,170,255,.3);
-}
-
-/* Empty state */
+/* --------------------------------------------------
+   EMPTY STATE
+-------------------------------------------------- */
 
 .vx-empty {
+
     text-align: center;
+
     padding: 2.2rem 1rem;
+
     color: #94a3b8;
 }
+
 
 .vx-empty .i {
     font-size: 2.2rem;
 }
 
+
+/* Footer */
+
 .vx-foot {
+
     color: #64748b;
+
     font-size: .72rem;
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
 
-@media(max-width:640px) {
+/* --------------------------------------------------
+   MOBILE RESPONSIVE DESIGN
+-------------------------------------------------- */
+
+@media(max-width: 640px) {
 
     .vx-top-header {
-        padding: 14px 14px 11px;
+
+        padding: 13px 14px 10px;
+
         border-radius: 14px;
     }
 
     .vx-header-tag {
+
         font-size: .59rem;
+
         letter-spacing: 1.3px;
+    }
+
+    .vx-header-title {
+        font-size: 1.4rem;
     }
 
     .vx-marquee-item {
@@ -383,13 +548,14 @@ CSS = """<style>
     }
 
     [data-testid="stSidebar"] [data-testid="stSidebarNav"] a {
-        padding: .62rem .68rem;
+        padding: .58rem .65rem;
     }
 }
 
-/* Accessibility */
 
-@media(prefers-reduced-motion:reduce) {
+/* Accessibility: reduced motion */
+
+@media(prefers-reduced-motion: reduce) {
 
     .vx-top-header:before,
     .vx-marquee-track {
@@ -401,51 +567,39 @@ CSS = """<style>
     }
 }
 
-</style>"""
+</style>
+"""
 
 
-# ==========================================
+# ==========================================================
 # APPLY CSS
-# ==========================================
+# ==========================================================
 
 def css():
     st.markdown(CSS, unsafe_allow_html=True)
 
 
-# ==========================================
-# SIDEBAR BRAND
-# ==========================================
-
-def sidebar_brand():
-    st.sidebar.markdown("""
-    <div class="vx-sidebar-brand">
-        <div class="vx-brand">👁️ VISIONX AI</div>
-        <div class="vx-sidebar-sub">
-            COMPUTER VISION INTELLIGENCE
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-
-# ==========================================
-# TOP HEADER
-# ==========================================
+# ==========================================================
+# MAIN HEADER
+# ==========================================================
 
 def header():
 
-    st.markdown("""
+    st.html("""
     <section class="vx-top-header">
 
         <div class="vx-header-row">
 
             <div>
+
                 <div class="vx-header-tag">
-                    Computer Vision Intelligence Platform
+                    COMPUTER VISION INTELLIGENCE PLATFORM
                 </div>
 
                 <div class="vx-header-title">
                     👁️ <span>VisionX AI</span>
                 </div>
+
             </div>
 
             <div class="vx-header-tag">
@@ -454,6 +608,7 @@ def header():
 
         </div>
 
+
         <div class="vx-marquee">
 
             <div class="vx-marquee-track">
@@ -461,47 +616,48 @@ def header():
                 <div class="vx-marquee-group">
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> REAL-TIME OBJECT DETECTION
+                        <b>⚡</b> REAL-TIME OBJECT DETECTION
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> YOLO-POWERED AI
+                        <b>🎯</b> MULTI-OBJECT TRACKING
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> MULTI-OBJECT TRACKING
+                        <b>🧠</b> YOLO-POWERED AI
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> SMART ALERTS & ZONE MONITORING
+                        <b>🛡️</b> RESTRICTED ZONE MONITORING
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> ANALYTICS & REPORTS
+                        <b>📊</b> SMART ANALYTICS & REPORTS
                     </span>
 
                 </div>
 
+
                 <div class="vx-marquee-group" aria-hidden="true">
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> REAL-TIME OBJECT DETECTION
+                        <b>⚡</b> REAL-TIME OBJECT DETECTION
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> YOLO-POWERED AI
+                        <b>🎯</b> MULTI-OBJECT TRACKING
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> MULTI-OBJECT TRACKING
+                        <b>🧠</b> YOLO-POWERED AI
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> SMART ALERTS & ZONE MONITORING
+                        <b>🛡️</b> RESTRICTED ZONE MONITORING
                     </span>
 
                     <span class="vx-marquee-item">
-                        <b>✦</b> ANALYTICS & REPORTS
+                        <b>📊</b> SMART ANALYTICS & REPORTS
                     </span>
 
                 </div>
@@ -511,38 +667,47 @@ def header():
         </div>
 
     </section>
-    """, unsafe_allow_html=True)
+    """)
 
 
-# ==========================================
-# EMPTY STATE
-# ==========================================
+# ==========================================================
+# EMPTY STATE HELPER
+# ==========================================================
 
 def empty(icon: str, text: str):
 
     st.markdown(
-        f'''
+        f"""
         <div class="vx-card vx-empty">
+
             <div class="i">{icon}</div>
+
             <div>{text}</div>
+
         </div>
-        ''',
-        unsafe_allow_html=True
+        """,
+        unsafe_allow_html=True,
     )
 
 
-# ==========================================
-# STATUS PILL
-# ==========================================
+# ==========================================================
+# STATUS PILL HELPER
+# ==========================================================
 
 def pill(text: str, tone="gray"):
 
     colors = {
+
         "green": "#34d399",
+
         "red": "#f87171",
+
         "amber": "#fbbf24",
+
         "blue": "#60a5fa",
-        "gray": "#94a3b8"
+
+        "gray": "#94a3b8",
+
     }
 
     color = colors.get(tone, colors["gray"])
@@ -550,23 +715,20 @@ def pill(text: str, tone="gray"):
     return (
         f'<span style="color:{color};'
         f'background:{color}22;'
-        f'border:1px solid {color}55;'
-        f'padding:3px 10px;'
+        f'padding:2px 10px;'
         f'border-radius:99px;'
-        f'font-size:.75rem;'
-        f'font-weight:700;">'
+        f'font-size:.75rem">'
         f'{text}</span>'
     )
 
 
-# ==========================================
-# ALERT SEVERITY
-# ==========================================
+# ==========================================================
+# SEVERITY COLOR HELPER
+# ==========================================================
 
 def sev_tone(s: str):
 
     return {
         "high": "red",
         "medium": "amber",
-        "low": "blue"
-    }.get(s, "gray")
+    }.get(s, "blue")
