@@ -2,7 +2,7 @@
 import streamlit as st
 st.set_page_config(page_title="VisionX AI", page_icon="👁️", layout="wide")
 from vx import core, pages
-from vx.ui import css
+from vx.ui import css, header
 css(); core.bootstrap()
 
 def auth():
@@ -34,11 +34,12 @@ else:
              P(pages.about_page, title="About VisionX AI", icon="ℹ️", url_path="about")]
     if admin: items.append(P(pages.admin_page, title="Founder / Admin", icon="🛠️", url_path="admin"))
     with st.sidebar:
-        st.markdown('<div class="vx-brand">👁️ VisionX AI</div>', unsafe_allow_html=True)
+        st.markdown('<div class="vx-sidebar-brand"><div class="vx-brand">👁️ VisionX AI</div><div class="vx-sidebar-sub">VISION INTELLIGENCE</div></div>', unsafe_allow_html=True)
     pg = st.navigation(items)
     with st.sidebar:
         st.caption(f'{core.user()["email"]}{" · admin" if admin else ""}')
         if st.button("Sign out", use_container_width=True): st.session_state.clear(); st.rerun()
         if core.cfg.database_url.startswith("sqlite"): st.warning("SQLite on Streamlit Cloud is erased on restart. Set DATABASE_URL (e.g. Supabase) in secrets for persistence.", icon="⚠️")
         st.markdown('<p class="vx-foot">Founded &amp; Developed by<br>Ritesh Kumar Singh</p>', unsafe_allow_html=True)
+    header()
     pg.run()
