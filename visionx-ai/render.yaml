@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: visionx-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: CORS_ORIGINS, sync: false }      # your Vercel URL
+      - { key: DATABASE_URL, sync: false }      # Supabase/Postgres URL (add psycopg2-binary to requirements)
+# NOTE: free Render instances are small and ephemeral-disk; YOLO on CPU there will be slow. Benchmark before relying on it.

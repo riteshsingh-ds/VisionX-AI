@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+pyjwt
+bcrypt
+python-multipart
+pydantic[email]
+opencv-python-headless
+numpy
+ultralytics
+pytest
+httpx
+cryptography
+reportlab
+pyyaml
+imageio-ffmpeg
