@@ -18,3 +18,4 @@ bcrypt
 cryptography
 reportlab
 pyyaml
+psycopg[binary]>=3.2,<4
