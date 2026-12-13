@@ -1,17 +1,13 @@
 
 """
-VisionX AI - Streamlit Edition
-Founded & Developed by Ritesh Kumar Singh
+VisionX AI - Streamlit edition.
+Founded & Developed by Ritesh Kumar Singh.
 
 Run:
     streamlit run streamlit_app.py
 """
 
 import streamlit as st
-
-from vx import core, pages
-from vx.ui import css, header
-
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -24,9 +20,16 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# --------------------------------------------------
+# PROJECT IMPORTS
+# --------------------------------------------------
+
+from vx import core, pages
+from vx.ui import css, header
+
 
 # --------------------------------------------------
-# GLOBAL UI + DATABASE INITIALIZATION
+# INITIALIZATION
 # --------------------------------------------------
 
 css()
@@ -34,7 +37,7 @@ core.bootstrap()
 
 
 # --------------------------------------------------
-# LOGIN / REGISTRATION PAGE
+# AUTHENTICATION PAGE
 # --------------------------------------------------
 
 def auth():
@@ -47,7 +50,7 @@ def auth():
             """
             <div class="vx-brand"
                  style="font-size:2.2rem;text-align:center">
-                👁️ VisionX AI
+                VisionX AI
             </div>
 
             <p style="text-align:center;color:#94a3b8">
@@ -57,25 +60,20 @@ def auth():
             unsafe_allow_html=True,
         )
 
-        tab_login, tab_register = st.tabs(
-            ["Sign in", "Register"]
-        )
+        t1, t2 = st.tabs(["Sign in", "Register"])
 
-        # ------------------------------
         # SIGN IN
-        # ------------------------------
-
-        with tab_login:
+        with t1:
 
             email = st.text_input(
                 "Email",
-                key="login_email",
+                key="le",
             )
 
             password = st.text_input(
                 "Password",
                 type="password",
-                key="login_password",
+                key="lp",
             )
 
             if st.button(
@@ -91,26 +89,23 @@ def auth():
                 else:
                     st.rerun()
 
-        # ------------------------------
         # REGISTER
-        # ------------------------------
-
-        with tab_register:
+        with t2:
 
             name = st.text_input(
                 "Full name",
-                key="register_name",
+                key="rn",
             )
 
             email = st.text_input(
                 "Email",
-                key="register_email",
+                key="re",
             )
 
             password = st.text_input(
                 "Password (min 8 characters)",
                 type="password",
-                key="register_password",
+                key="rp",
             )
 
             if st.button(
@@ -132,8 +127,7 @@ def auth():
         st.markdown(
             """
             <p class="vx-foot" style="text-align:center">
-                Founded &amp; Developed by
-                Ritesh Kumar Singh
+                Founded &amp; Developed by Ritesh Kumar Singh
             </p>
             """,
             unsafe_allow_html=True,
@@ -146,34 +140,35 @@ def auth():
 
 if not core.user():
 
-    login_page = st.Page(
-        auth,
-        title="Sign in",
-        url_path="login",
-    )
-
     st.navigation(
-        [login_page],
+        [
+            st.Page(
+                auth,
+                title="Sign in",
+                url_path="login",
+            )
+        ],
         position="hidden",
     ).run()
 
 
 # --------------------------------------------------
-# MAIN APPLICATION
+# AUTHENTICATED APPLICATION
 # --------------------------------------------------
 
 else:
 
     user = core.user()
-    is_admin = user["role"] == "admin"
 
-    # ------------------------------
-    # APPLICATION NAVIGATION
-    # ------------------------------
+    admin = user["role"] == "admin"
 
     P = st.Page
 
-    pages_list = [
+    # --------------------------------------------------
+    # APPLICATION NAVIGATION
+    # --------------------------------------------------
+
+    items = [
 
         P(
             pages.overview,
@@ -252,16 +247,12 @@ else:
             icon="ℹ️",
             url_path="about",
         ),
-
     ]
 
-    # ------------------------------
-    # ADMIN-ONLY NAVIGATION
-    # ------------------------------
+    # ADMIN PAGE
+    if admin:
 
-    if is_admin:
-
-        pages_list.append(
+        items.append(
             P(
                 pages.admin_page,
                 title="Founder / Admin",
@@ -270,13 +261,13 @@ else:
             )
         )
 
-    # ------------------------------
-    # SIDEBAR BRANDING
-    # ------------------------------
+    # --------------------------------------------------
+    # SIDEBAR BRAND - HTML RENDERING FIX
+    # --------------------------------------------------
 
     with st.sidebar:
 
-        st.markdown(
+        st.html(
             """
             <div class="vx-sidebar-brand">
 
@@ -289,73 +280,62 @@ else:
                 </div>
 
             </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
 
-    # ------------------------------
+    # --------------------------------------------------
     # NAVIGATION
-    # ------------------------------
+    # --------------------------------------------------
 
-    pg = st.navigation(pages_list)
+    pg = st.navigation(items)
 
-    # ------------------------------
-    # SIDEBAR ACCOUNT SECTION
-    # ------------------------------
+    # --------------------------------------------------
+    # SIDEBAR USER INFORMATION
+    # --------------------------------------------------
 
     with st.sidebar:
 
-        st.divider()
-
         st.caption(
-            f'{user["email"]}'
-            f'{" · admin" if is_admin else ""}'
+            f'{user["email"]}{" · admin" if admin else ""}'
         )
 
+        # SIGN OUT
         if st.button(
-            "🚪 Sign out",
+            "Sign out",
             use_container_width=True,
         ):
 
             st.session_state.clear()
             st.rerun()
 
-        # ------------------------------
         # DATABASE WARNING
-        # ------------------------------
-
         if core.cfg.database_url.startswith("sqlite"):
 
             st.warning(
-                "SQLite on Streamlit Cloud is erased "
-                "on restart. Set DATABASE_URL "
-                "(e.g. Supabase) in secrets for persistence.",
+                "SQLite on Streamlit Cloud is erased on restart. "
+                "Set DATABASE_URL (e.g. Supabase) in secrets "
+                "for persistence.",
                 icon="⚠️",
             )
 
-        # ------------------------------
-        # FOOTER
-        # ------------------------------
-
-        st.markdown(
+        # FOUNDER FOOTER
+        st.html(
             """
-            <div class="vx-foot"
-                 style="text-align:center;padding:12px 0">
+            <p class="vx-foot">
                 Founded &amp; Developed by<br>
-                <b>Ritesh Kumar Singh</b>
-            </div>
-            """,
-            unsafe_allow_html=True,
+                Ritesh Kumar Singh
+            </p>
+            """
         )
 
-    # ------------------------------
-    # MAIN HEADER + FEATURE TICKER
-    # ------------------------------
+    # --------------------------------------------------
+    # MAIN HEADER
+    # --------------------------------------------------
 
     header()
 
-    # ------------------------------
+    # --------------------------------------------------
     # RUN SELECTED PAGE
-    # ------------------------------
+    # --------------------------------------------------
 
     pg.run()
