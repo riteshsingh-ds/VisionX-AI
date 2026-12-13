@@ -65,11 +65,7 @@ def auth():
         # SIGN IN
         with t1:
 
-            email = st.text_input(
-                "Email",
-                key="le",
-            )
-
+            email = st.text_input("Email", key="le")
             password = st.text_input(
                 "Password",
                 type="password",
@@ -92,16 +88,8 @@ def auth():
         # REGISTER
         with t2:
 
-            name = st.text_input(
-                "Full name",
-                key="rn",
-            )
-
-            email = st.text_input(
-                "Email",
-                key="re",
-            )
-
+            name = st.text_input("Full name", key="rn")
+            email = st.text_input("Email", key="re")
             password = st.text_input(
                 "Password (min 8 characters)",
                 type="password",
@@ -113,11 +101,7 @@ def auth():
                 use_container_width=True,
             ):
 
-                error = core.register(
-                    email,
-                    password,
-                    name,
-                )
+                error = core.register(email, password, name)
 
                 if error:
                     st.error(error)
@@ -159,8 +143,19 @@ if not core.user():
 else:
 
     user = core.user()
-
     admin = user["role"] == "admin"
+
+    # --------------------------------------------------
+    # USER DISPLAY NAME
+    # --------------------------------------------------
+
+    display_name = (
+        user.get("name")
+        or user.get("full_name")
+        or user.get("username")
+        or user.get("display_name")
+        or user.get("email", "User")
+    )
 
     P = st.Page
 
@@ -262,7 +257,7 @@ else:
         )
 
     # --------------------------------------------------
-    # SIDEBAR BRAND - HTML RENDERING FIX
+    # SIDEBAR BRAND
     # --------------------------------------------------
 
     with st.sidebar:
@@ -295,8 +290,9 @@ else:
 
     with st.sidebar:
 
-        st.caption(
-            f'{user["email"]}{" · admin" if admin else ""}'
+        st.markdown(
+            f"👤 **{display_name}**"
+            f"{' · admin' if admin else ''}"
         )
 
         # SIGN OUT
