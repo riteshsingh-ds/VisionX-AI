@@ -35,219 +35,187 @@ def _bgr(file) -> np.ndarray | None:
 # ------------------------------------------------------------------
 
 def visionx_hero():
+    """Render the Overview hero using Streamlit's dedicated HTML renderer.
 
-    st.markdown("""
+    The vx-home-* class names are intentionally scoped so this hero does not
+    conflict with the separate global header/ticker in vx/ui.py.
+    """
+
+    st.html("""
     <style>
-
-    .vx-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 48px 35px;
-        border-radius: 22px;
-        background:
-            linear-gradient(
-                100deg,
-                rgba(4, 10, 28, .97),
-                rgba(5, 20, 48, .83),
-                rgba(5, 10, 28, .65)
-            ),
-            url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1600&q=85");
-
-        background-size: cover;
-        background-position: center;
-        border: 1px solid rgba(55, 150, 255, .55);
-        box-shadow: 0 0 28px rgba(0, 125, 255, .18);
-    }
-
-    .vx-hero::before {
-        content: "";
-        position: absolute;
-        width: 250px;
-        height: 250px;
-        right: -70px;
-        top: -100px;
-        background: #087bff;
-        filter: blur(110px);
-        opacity: .35;
-    }
-
-    .vx-tag {
-        display: inline-block;
-        padding: 7px 14px;
-        border-radius: 30px;
-        color: #8be9ff;
-        background: rgba(0, 150, 255, .13);
-        border: 1px solid rgba(0, 180, 255, .5);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 2px;
-    }
-
-    .vx-title {
-        color: #ffffff;
-        font-size: clamp(35px, 5vw, 58px);
-        font-weight: 900;
-        letter-spacing: 1px;
-        margin: 17px 0 5px;
-        text-shadow: 0 0 20px rgba(0, 150, 255, .65);
-    }
-
-    .vx-title span {
-        color: #42caff;
-    }
-
-    .vx-subtitle {
-        color: #d2e3fa;
-        font-size: 16px;
-        line-height: 1.7;
-        max-width: 650px;
-    }
-
-    .vx-marquee {
-        overflow: hidden;
-        white-space: nowrap;
-        margin-top: 27px;
-        padding: 12px 0;
-        border-top: 1px solid rgba(100, 180, 255, .2);
-        color: #75dcff;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .vx-marquee span {
-        display: inline-block;
-        padding-left: 100%;
-        animation: vx-scroll 24s linear infinite;
-    }
-
-    @keyframes vx-scroll {
-        0% {
-            transform: translateX(0);
+        .vx-home-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 38px);
+            border-radius: 22px;
+            background:
+                linear-gradient(105deg, rgba(4,10,28,.97), rgba(5,20,48,.88), rgba(5,10,28,.76)),
+                url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1600&q=85") center/cover;
+            border: 1px solid rgba(55,150,255,.55);
+            box-shadow: 0 0 28px rgba(0,125,255,.18);
         }
-        100% {
-            transform: translateX(-100%);
+        .vx-home-hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 260px;
+            height: 260px;
+            right: -75px;
+            top: -110px;
+            background: #087bff;
+            filter: blur(110px);
+            opacity: .38;
         }
-    }
-
-    .vx-feature {
-        min-height: 120px;
-        padding: 19px 12px;
-        margin-top: 16px;
-        border-radius: 15px;
-        text-align: center;
-        background: linear-gradient(
-            145deg,
-            rgba(18, 35, 70, .95),
-            rgba(8, 17, 38, .95)
-        );
-        border: 1px solid rgba(80, 150, 255, .3);
-        color: #e3efff;
-        transition: all .3s ease;
-    }
-
-    .vx-feature:hover {
-        transform: translateY(-6px);
-        border-color: #19caff;
-        box-shadow: 0 0 22px rgba(0, 170, 255, .3);
-    }
-
-    .vx-feature-icon {
-        font-size: 28px;
-        margin-bottom: 9px;
-    }
-
-    .vx-feature-title {
-        font-size: 15px;
-        font-weight: 800;
-        color: #ffffff;
-    }
-
-    .vx-feature-desc {
-        font-size: 12px;
-        color: #a9c7eb;
-        margin-top: 6px;
-    }
-
-    @media(max-width: 640px) {
-        .vx-hero {
-            padding: 30px 20px;
+        .vx-home-tag {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            color: #8be9ff;
+            background: rgba(0,150,255,.13);
+            border: 1px solid rgba(0,180,255,.5);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
         }
-
-        .vx-subtitle {
-            font-size: 14px;
+        .vx-home-title {
+            color: #fff;
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.12;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin: 17px 0 10px;
+            text-shadow: 0 0 20px rgba(0,150,255,.65);
         }
-    }
-
+        .vx-home-title span { color: #42caff; }
+        .vx-home-subtitle {
+            color: #d2e3fa;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 680px;
+        }
+        .vx-home-marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 27px;
+            padding: 13px 0 5px;
+            border-top: 1px solid rgba(100,180,255,.25);
+            color: #75dcff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+        .vx-home-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: vx-home-scroll 30s linear infinite;
+        }
+        .vx-home-marquee-group {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 28px;
+            padding-right: 28px;
+        }
+        .vx-home-marquee:hover .vx-home-marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes vx-home-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .vx-home-features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .vx-home-feature {
+            min-height: 125px;
+            padding: 20px 14px;
+            border-radius: 15px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(18,35,70,.95), rgba(8,17,38,.95));
+            border: 1px solid rgba(80,150,255,.3);
+            color: #e3efff;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .vx-home-feature:hover {
+            transform: translateY(-5px);
+            border-color: #19caff;
+            box-shadow: 0 0 22px rgba(0,170,255,.3);
+        }
+        .vx-home-feature-icon { font-size: 28px; margin-bottom: 9px; }
+        .vx-home-feature-title { font-size: 15px; font-weight: 800; color: #fff; }
+        .vx-home-feature-desc { font-size: 12px; color: #a9c7eb; margin-top: 6px; }
+        @media (max-width: 640px) {
+            .vx-home-hero { padding: 28px 20px; border-radius: 16px; }
+            .vx-home-subtitle { font-size: 14px; }
+            .vx-home-features { grid-template-columns: 1fr; gap: 10px; }
+            .vx-home-feature { min-height: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .vx-home-marquee-track { animation: none; }
+            .vx-home-feature { transition: none; }
+        }
     </style>
 
-    <div class="vx-hero">
-
-        <div class="vx-tag">
-            ✦ AI POWERED COMPUTER VISION
+    <section class="vx-home-hero">
+        <div class="vx-home-tag">✦ AI POWERED COMPUTER VISION</div>
+        <div class="vx-home-title">VISIONX <span>AI</span></div>
+        <div class="vx-home-subtitle">
+            See More. Detect Smarter. Understand Everything.<br>
+            Experience intelligent object detection, real-time tracking
+            and advanced visual analytics.
         </div>
-
-        <div class="vx-title">
-            VISIONX <span>AI</span>
+        <div class="vx-home-marquee" aria-label="VisionX AI capabilities">
+            <div class="vx-home-marquee-track">
+                <div class="vx-home-marquee-group">
+                    <span>⚡ REAL-TIME OBJECT DETECTION</span>
+                    <span>•</span>
+                    <span>🎯 MULTI-OBJECT TRACKING</span>
+                    <span>•</span>
+                    <span>📊 SMART ANALYTICS</span>
+                    <span>•</span>
+                    <span>🛡️ RESTRICTED ZONE MONITORING</span>
+                    <span>•</span>
+                    <span>🧠 AI-POWERED VISUAL INTELLIGENCE</span>
+                    <span>•</span>
+                </div>
+                <div class="vx-home-marquee-group" aria-hidden="true">
+                    <span>⚡ REAL-TIME OBJECT DETECTION</span>
+                    <span>•</span>
+                    <span>🎯 MULTI-OBJECT TRACKING</span>
+                    <span>•</span>
+                    <span>📊 SMART ANALYTICS</span>
+                    <span>•</span>
+                    <span>🛡️ RESTRICTED ZONE MONITORING</span>
+                    <span>•</span>
+                    <span>🧠 AI-POWERED VISUAL INTELLIGENCE</span>
+                    <span>•</span>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="vx-subtitle">
-            See More. Detect Smarter. Understand Everything.
-            Experience intelligent object detection, real-time
-            tracking and advanced visual analytics.
+    <div class="vx-home-features">
+        <div class="vx-home-feature">
+            <div class="vx-home-feature-icon">🎯</div>
+            <div class="vx-home-feature-title">Object Detection</div>
+            <div class="vx-home-feature-desc">Intelligent AI object recognition</div>
         </div>
-
-        <div class="vx-marquee">
-            <span>
-                ⚡ REAL-TIME OBJECT DETECTION
-                &nbsp; • &nbsp;
-                🎯 MULTI-OBJECT TRACKING
-                &nbsp; • &nbsp;
-                📊 SMART ANALYTICS
-                &nbsp; • &nbsp;
-                🛡️ RESTRICTED ZONE MONITORING
-                &nbsp; • &nbsp;
-                🧠 AI-POWERED VISUAL INTELLIGENCE
-                &nbsp; • &nbsp;
-            </span>
+        <div class="vx-home-feature">
+            <div class="vx-home-feature-icon">📹</div>
+            <div class="vx-home-feature-title">Live Intelligence</div>
+            <div class="vx-home-feature-desc">Real-time camera analysis</div>
         </div>
-
+        <div class="vx-home-feature">
+            <div class="vx-home-feature-icon">📊</div>
+            <div class="vx-home-feature-title">Smart Analytics</div>
+            <div class="vx-home-feature-desc">Visual insights and reports</div>
+        </div>
     </div>
-    """, unsafe_allow_html=True)
-
-    c1, c2, c3 = st.columns(3)
-
-    with c1:
-        st.markdown("""
-        <div class="vx-feature">
-            <div class="vx-feature-icon">🎯</div>
-            <div class="vx-feature-title">Object Detection</div>
-            <div class="vx-feature-desc">
-                Intelligent AI object recognition
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with c2:
-        st.markdown("""
-        <div class="vx-feature">
-            <div class="vx-feature-icon">📹</div>
-            <div class="vx-feature-title">Live Intelligence</div>
-            <div class="vx-feature-desc">
-                Real-time camera analysis
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with c3:
-        st.markdown("""
-        <div class="vx-feature">
-            <div class="vx-feature-icon">📊</div>
-            <div class="vx-feature-title">Smart Analytics</div>
-            <div class="vx-feature-desc">
-                Visual insights and reports
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+    """)
 
 
 # ------------------------------------------------------------------
