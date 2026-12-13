@@ -41,11 +41,30 @@ def bootstrap() -> bool:
 
 def user() -> dict | None: return st.session_state.get("user")
 
+
 def login(email: str, password: str) -> str | None:
     with SessionLocal() as db:
-        u = db.query(M.User).filter_by(email=email.strip().lower()).first()
-        if not u or not u.is_active or not verify_password(password, u.password_hash): return "Invalid email or password"
-        st.session_state["user"] = {"id": u.id, "email": u.email, "role": u.role}; return None
+        u = db.query(M.User).filter_by(
+            email=email.strip().lower()
+        ).first()
+
+        if (
+            not u
+            or not u.is_active
+            or not verify_password(password, u.password_hash)
+        ):
+            return "Invalid email or password"
+
+        # Save complete user information in Streamlit session
+        st.session_state["user"] = {
+            "id": u.id,
+            "email": u.email,
+            "name": u.full_name or "User",
+            "full_name": u.full_name or "User",
+            "role": u.role,
+        }
+
+        return None
 
 def register(email: str, password: str, name: str) -> str | None:
     try: body = RegisterIn(email=email, password=password, full_name=name)
